@@ -9,7 +9,9 @@
    no Kickstart ROM or key slipped in, and makes a **draft** release with the Amiga 1200 and 500 disks and a zip of the
    web version. The arcade version is in unless you untick it. The Android
    app is left out until there is a private signing key (below): then tick its box, and put it back in the README's table.
-5. Look the draft over and press **Publish**. Until then only the repository's own people can see it.
+5. Look the draft over and press **Publish**. Until then only the repository's own people can see it,
+   and the links in it don't work. The README's download links go to the newest published release by themselves, as long
+   as its files keep their names.
 6. Put the same web version online: [cloudflare-pages.md](cloudflare-pages.md).
 
 ## The Android signing key
