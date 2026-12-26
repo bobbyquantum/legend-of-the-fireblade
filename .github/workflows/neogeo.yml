@@ -1,0 +1,41 @@
+# Builds the arcade version (a Neo Geo cartridge and system ROM, for MAME), and has the bot play it in MAME: the game must
+# end up in the same state as it does on this machine. What a player needs is the run's artifact.
+name: Arcade version
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:      # release.yml
+
+permissions:
+  contents: read
+
+jobs:
+  neogeo:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the compilers and MAME
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends gcc-m68k-linux-gnu sdcc mame python3-pip
+          pip install --break-system-packages pillow numpy
+
+      - name: Build it
+        run: |
+          make -C neogeo
+          cp LICENSE LICENSE-ASSETS CREDITS.md neogeo/build/dist/
+
+      - name: The bot plays it
+        run: neogeo/tools/check.py --ticks 900
+
+      - name: Nothing that must stay private
+        run: python3 tools/release/check_release.py $(find neogeo/build/dist -type f)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fireblade-arcade
+          path: neogeo/build/dist

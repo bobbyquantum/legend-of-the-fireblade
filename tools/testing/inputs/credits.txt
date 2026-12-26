@@ -1,0 +1,13 @@
+# The credits (tools/levels/credits.py) from the start menu, all of them: they play themselves, and end back at the menu. Then
+# once more, and out of them with fire.
+30 -
+2 A
+20 -
+2 D
+10 -
+2 A
+6620 -
+2 A
+200 -
+2 A
+40 -

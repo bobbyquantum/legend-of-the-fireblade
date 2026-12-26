@@ -1,0 +1,86 @@
+# Builds the Amiga disks, checks that the C game logic and its Godot port agree
+# tick by tick, and checks that nothing private or copyrighted (a Kickstart ROM,
+# a key) is in the repository or on the disks. The disks are the run's artifact.
+name: Amiga disks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:      # release.yml
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.3"
+
+jobs:
+  disks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the cross compiler
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gcc-m68k-linux-gnu python3-pip
+          pip install --break-system-packages pillow numpy zopfli ruff
+
+      - name: No unused or missing names in the tools
+        run: ruff check .
+
+      - name: Build the disks
+        run: |
+          make -C a1200 adf
+          mkdir disks
+          cp a1200/build/fireblade.adf disks/fireblade.adf
+          cp LICENSE LICENSE-ASSETS CREDITS.md disks/
+
+      - name: Build the A500's disks
+        run: |
+          make -C a500 -j"$(nproc)"
+          mkdir disks500
+          cp a500/build/fireblade500.adf disks500/fireblade500-disk1.adf
+          cp a500/build/fireblade500-2.adf disks500/fireblade500-disk2.adf
+          cp LICENSE LICENSE-ASSETS CREDITS.md disks500/
+
+      - name: Nothing that must stay private
+        run: python3 tools/release/check_release.py disks/*.adf disks500/*.adf
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fireblade-amiga
+          path: disks
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fireblade-amiga500
+          path: disks500
+
+  parity:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Godot
+        run: |
+          pip install --break-system-packages pillow numpy zopfli
+          curl -sSL -o /tmp/g.zip https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
+          sudo unzip -q /tmp/g.zip -d /usr/local/bin
+          sudo mv /usr/local/bin/Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
+          python3 tools/assets/godot_keep_imports.py
+          godot --headless --path godot --import || true
+
+      - name: The Godot version's data is what the sources make
+        run: tools/testing/check_shared.py
+
+      - name: The title's demos and the credits are in step with the game
+        run: tools/testing/check_demos.sh && tools/testing/check_credits.sh
+
+      - name: She can't get into a wall, handles as she should, and dies as she should
+        run: tools/testing/check_walls.sh && tools/testing/check_feel.sh && tools/testing/check_death.sh
+
+      - name: C and Godot logic agree on every stage
+        run: tools/testing/check_parity.sh

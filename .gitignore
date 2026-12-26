@@ -1,0 +1,21 @@
+# Kickstart ROMs are copyrighted: never commit them
+*.rom
+kick*.rom
+
+# Build output
+build/
+*.o
+*.adf
+*.hdf
+
+# Godot
+.godot/
+*.import.tmp
+
+# Python
+__pycache__/
+*.pyc
+
+# Local tooling
+.claude/
+.DS_Store

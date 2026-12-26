@@ -1,0 +1,9 @@
+{
+ "about": "The demos the title screen plays when it's left alone, in turn: the level each starts at (from its first room, with what Kaela has by then) and the most seconds it lasts. Only levels of the A500's first disk: the town, the forest, the caves. Kaela's part is levels/demo_moves.txt, recorded by tools/testing/demo_bot.sh.",
+ "demos": [
+  {"level": "town_0", "seconds": 35},
+  {"level": "arena_cave", "seconds": 60},
+  {"level": "forest_0", "seconds": 35},
+  {"level": "arena_forest", "seconds": 60}
+ ]
+}

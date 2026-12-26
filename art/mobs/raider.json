@@ -1,0 +1,24 @@
+{
+ "kind": "walker",
+ "cell": [
+  64,
+  64
+ ],
+ "frames": [
+  "walk0",
+  "walk1",
+  "walk2",
+  "walk3",
+  "walk4",
+  "walk5",
+  "attack0",
+  "attack1",
+  "hurt",
+  "die0",
+  "die1"
+ ],
+ "scale": 0.1989,
+ "clipped": [
+  "hurt"
+ ]
+}

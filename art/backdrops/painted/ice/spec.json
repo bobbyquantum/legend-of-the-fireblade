@@ -1,0 +1,47 @@
+{
+ "sky": "sky.png",
+ "glow": [
+  [
+   114,
+   "#4467a1"
+  ],
+  [
+   145,
+   "#5f86c0"
+  ],
+  [
+   175,
+   "#7ba4d8"
+  ],
+  [
+   190,
+   "#416ba6"
+  ]
+ ],
+ "sky_rate": 1,
+ "sky_fill": {
+  "file": "sky.png",
+  "crop": [
+   0,
+   0.8
+  ],
+  "bottom": 130,
+  "extend_up": true,
+  "fade": 18
+ },
+ "layers": [
+  {
+   "file": "mid.png",
+   "y0": 118,
+   "rate": 3,
+   "bottom": 214
+  },
+  {
+   "file": "near.png",
+   "y0": 190,
+   "rate": 6,
+   "bottom": 222
+  }
+ ],
+ "fx": []
+}

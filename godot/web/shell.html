@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+<title>$GODOT_PROJECT_NAME</title>
+<meta name="claude:search" content="Legend of the Fireblade, a 2D sword and fire magic side-scroller made for the Amiga A1200, playable in the browser. The game is shown on a curved CRT television with scanlines, aperture grille and glow, like an Amiga emulator's TV filter. Play with the keyboard, a gamepad or touch controls.">
+<link rel="artifact-thumbnail" href="thumb.png">
+<style>
+html, body, #canvas { margin: 0; padding: 0; border: 0; }
+body { color: #f3d9b1; background: #000; overflow: hidden; touch-action: none;
+	font: 16px/1.5 "Courier New", ui-monospace, monospace; }
+#canvas { display: block; }
+#canvas:focus { outline: none; }
+#status, #start { position: fixed; inset: 0; display: flex; flex-direction: column;
+	justify-content: center; align-items: center; background: #000; text-align: center; padding: 16px; box-sizing: border-box; }
+#status { visibility: hidden; }
+#status-splash { max-width: min(560px, 90vw); max-height: 60vh; image-rendering: pixelated; }
+#status-progress { width: min(420px, 70vw); margin-top: 24px; accent-color: #e8741c; display: none; }
+#status-notice { display: none; color: #ffd0b0; background: #3a1208; border: 1px solid #a8401c; padding: 1rem; margin: 1rem; border-radius: 6px; }
+#start { z-index: 2; cursor: pointer; gap: 18px; background: radial-gradient(ellipse at center, #2a0d04 0%, #000 70%); }
+#start h1 { margin: 0; font-size: clamp(28px, 6vw, 52px); line-height: 1.05; color: #ffb347;
+	text-shadow: 0 0 12px #e8541c, 0 0 2px #fff3; letter-spacing: 1px; }
+#start button { font: inherit; font-size: 20px; color: #000; background: #ffb347; border: 0; border-radius: 4px;
+	padding: 12px 28px; cursor: pointer; box-shadow: 0 0 24px #e8741c88; }
+#start button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+#start table { border-collapse: collapse; font-size: 14px; color: #d9b98f; }
+#start td { padding: 2px 10px; text-align: left; }
+#start td:first-child { color: #ffb347; text-align: right; }
+#start small, #start small a { color: #8a7258; font-size: 13px; }
+#fs { position: fixed; right: 10px; bottom: 10px; z-index: 1; font: 13px/1 inherit; color: #d9b98f;
+	background: #0008; border: 1px solid #5a3a20; border-radius: 4px; padding: 6px 10px; cursor: pointer; opacity: .35; }
+#fs:hover, #fs:focus-visible { opacity: 1; }
+@media (hover: none) { #start table, #fs { display: none; } }
+</style>
+<script>
+// The engine (index.wasm, ~34 MiB) is too big for some hosts (Cloudflare Pages
+// takes 25 MiB a file), so the web build ships it gzipped as index.wasm.gz.
+// When a .wasm or .pck file is missing, try index.wasm.gz, then a base64 copy
+// (index.wasm.b64.txt, for hosts that serve only some file types), and inflate
+// it here. A host that answers a missing file with a web page (a single-page
+// app fallback) counts as missing too.
+(function () {
+	const realFetch = window.fetch.bind(window);
+	const found = (r) => r.ok && !/text\/html/.test(r.headers.get('Content-Type') || '');
+	window.fetch = async function (input, init) {
+		const url = typeof input === 'string' ? input : input.url;
+		const m = /\.(wasm|pck)(\?|$)/.exec(url);
+		if (!m) return realFetch(input, init);
+		let r = await realFetch(input, init);
+		if (found(r)) return r;
+		let buf = null;
+		r = await realFetch(url.replace(/\.(wasm|pck)/, '.$1.gz'), init);
+		if (found(r)) {
+			buf = new Uint8Array(await r.arrayBuffer());
+		} else {
+			r = await realFetch(url.replace(/\.(wasm|pck)/, '.$1.b64.txt'), init);
+			if (!found(r)) return r;
+			const txt = atob((await r.text()).replace(/\s+/g, ''));
+			buf = new Uint8Array(txt.length);
+			for (let i = 0; i < txt.length; i++) buf[i] = txt.charCodeAt(i);
+		}
+		// gzip magic: inflate (a server may already have, if it sent Content-Encoding)
+		if (buf[0] === 0x1f && buf[1] === 0x8b) {
+			buf = new Uint8Array(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+		}
+		return new Response(buf, { headers: {
+			'Content-Type': m[1] === 'wasm' ? 'application/wasm' : 'application/octet-stream',
+			'Content-Length': String(buf.length) } });
+	};
+}());
+</script>
+$GODOT_HEAD_INCLUDE
+</head>
+<body>
+<canvas id="canvas">Your browser does not support the canvas tag.</canvas>
+<noscript>Your browser does not support JavaScript.</noscript>
+
+<div id="status">
+	<img id="status-splash" src="$GODOT_SPLASH" alt="">
+	<progress id="status-progress"></progress>
+	<div id="status-notice"></div>
+</div>
+
+<div id="start" role="dialog" aria-label="Start">
+	<h1>Legend of the Fireblade</h1>
+	<button id="play" type="button">Insert disk and play</button>
+	<table>
+		<tr><td>Move</td><td>Arrow keys</td></tr>
+		<tr><td>Jump</td><td>Up (hold for higher)</td></tr>
+		<tr><td>Sword</td><td>Space</td></tr>
+		<tr><td>Pause / map</td><td>P</td></tr>
+		<tr><td>Screen</td><td>C: TV, scanlines, sharp pixels</td></tr>
+		<tr><td>Full screen</td><td>F</td></tr>
+	</table>
+	<small>Gamepads work too. On a phone, touch controls appear.</small>
+	<small><a href="licences.txt" target="_blank" onclick="event.stopPropagation()">Licences</a></small>
+</div>
+<button id="fs" type="button">Full screen</button>
+
+<script src="$GODOT_URL"></script>
+<script>
+const GODOT_CONFIG = $GODOT_CONFIG;
+const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+	const start = document.getElementById('start');
+	const canvas = document.getElementById('canvas');
+	let initializing = true;
+	let statusMode = '';
+
+	function fullscreen() {
+		const el = document.documentElement;
+		try {
+			if (document.fullscreenElement) document.exitFullscreen();
+			else (el.requestFullscreen || el.webkitRequestFullscreen).call(el).catch(() => {});
+		} catch (e) { /* refused: stay windowed */ }
+		canvas.focus();
+	}
+	document.getElementById('fs').addEventListener('click', fullscreen);
+
+	function begin() {
+		if (!start.isConnected) return;
+		start.remove();
+		canvas.focus();
+		if (matchMedia('(hover: none)').matches) fullscreen();   // phones: use the whole screen
+	}
+	start.addEventListener('click', begin);
+	// Space (fire) or Enter starts too, so the keyboard alone gets you playing
+	document.addEventListener('keydown', function onKey(e) {
+		if (e.code !== 'Space' && e.code !== 'Enter') return;
+		e.preventDefault();
+		document.removeEventListener('keydown', onKey);
+		begin();
+	});
+	document.getElementById('play').focus();
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) return;
+		if (mode === 'hidden') { statusOverlay.remove(); initializing = false; return; }
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		statusNotice.textContent = err instanceof Error ? err.message : (typeof err === 'string' ? err : 'An unknown error occurred');
+		setStatusMode('notice');
+		start.remove();
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
+	if (missing.length !== 0) {
+		displayFailureNotice('This browser is missing features the game needs:\n' + missing.join('\n'));
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) { statusProgress.value = current; statusProgress.max = total; }
+				else { statusProgress.removeAttribute('value'); statusProgress.removeAttribute('max'); }
+			},
+		}).then(() => { setStatusMode('hidden'); }, displayFailureNotice);
+	}
+}());
+</script>
+</body>
+</html>

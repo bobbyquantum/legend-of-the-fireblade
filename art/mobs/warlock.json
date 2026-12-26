@@ -1,0 +1,23 @@
+{
+ "kind": "boss",
+ "cell": [
+  128,
+  112
+ ],
+ "frames": [
+  "walk0",
+  "walk1",
+  "walk2",
+  "walk3",
+  "roar",
+  "hurt",
+  "wind_a",
+  "hit_a",
+  "wind_b",
+  "hit_b",
+  "down",
+  "dead"
+ ],
+ "scale": 0.3106,
+ "clipped": []
+}

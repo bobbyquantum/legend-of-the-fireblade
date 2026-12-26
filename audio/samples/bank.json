@@ -1,0 +1,111 @@
+{
+ "trumpet": {
+  "len": 2528,
+  "vol": 60,
+  "source": "sgossner/VSCO-2-CE@440300901d:Brass/Trumpet/sus/Sum_SHTrumpet_sus_A#3_v3_rr1.wav",
+  "loop": [
+   2464,
+   64
+  ]
+ },
+ "horn": {
+  "len": 2528,
+  "vol": 50,
+  "source": "sgossner/VSCO-2-CE@440300901d:Brass/F Horn/sus/MOHorn_sus_A2_v3_1.wav",
+  "loop": [
+   2464,
+   64
+  ]
+ },
+ "flute": {
+  "len": 1712,
+  "vol": 40,
+  "source": "sgossner/VSCO-2-CE@440300901d:Woodwinds/Flute/susNV/LDFlute_susNV_C4_v3_1.wav",
+  "loop": [
+   1648,
+   64
+  ]
+ },
+ "violin": {
+  "len": 2128,
+  "vol": 38,
+  "source": "sgossner/VSCO-2-CE@440300901d:Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C5_f.wav",
+  "loop": [
+   2064,
+   64
+  ]
+ },
+ "strings": {
+  "len": 4016,
+  "vol": 30,
+  "source": "sgossner/VSCO-2-CE@440300901d:Strings/Violin Section/susVib/VlnEns_susVib_C4_v2.wav",
+  "loop": [
+   2480,
+   1536
+  ]
+ },
+ "recorder": {
+  "len": 1712,
+  "vol": 54,
+  "source": "sgossner/VCSL@c1ea7bcc3c:Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/Sustain/AltRecorder_Sus_D4_rr1_Main.wav",
+  "loop": [
+   1648,
+   64
+  ]
+ },
+ "organ": {
+  "len": 1280,
+  "vol": 34,
+  "source": "sgossner/VCSL@c1ea7bcc3c:Aerophones/Edge-blown Aerophones/Pipe Organ/Loud/Rode_Man3Open_C4.wav",
+  "loop": [
+   1216,
+   64
+  ]
+ },
+ "harp": {
+  "len": 5800,
+  "vol": 48,
+  "source": "sgossner/VSCO-2-CE@440300901d:Strings/Harp/KSHarp_C5_mf.wav"
+ },
+ "glock": {
+  "len": 4972,
+  "vol": 52,
+  "source": "sgossner/VCSL@c1ea7bcc3c:Idiophones/Struck Idiophones/Glockenspiel/glock_medium_C5_01.wav"
+ },
+ "marimba": {
+  "len": 3730,
+  "vol": 62,
+  "source": "sgossner/VCSL@c1ea7bcc3c:Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_B2_med_01.wav"
+ },
+ "timpani": {
+  "len": 4144,
+  "vol": 60,
+  "source": "sgossner/VSCO-2-CE@440300901d:Percussion/Timpani/Timpani2_Hit_v3_rr1_Sum.wav",
+  "note": 12,
+  "pc": 6
+ },
+ "rsnare": {
+  "len": 3646,
+  "vol": 46,
+  "source": "sgossner/VSCO-2-CE@440300901d:VSCO 1 Percussion/drums/snare/drum1/snare1_f_1.wav",
+  "note": 24
+ },
+ "rhat": {
+  "len": 1160,
+  "vol": 30,
+  "source": "sgossner/VCSL@c1ea7bcc3c:Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitC_v3_rr1_Mid.wav",
+  "note": 24
+ },
+ "crash": {
+  "len": 5594,
+  "vol": 34,
+  "source": "sgossner/VCSL@c1ea7bcc3c:Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_short1.wav",
+  "note": 19
+ },
+ "tamb": {
+  "len": 2486,
+  "vol": 30,
+  "source": "sgossner/VCSL@c1ea7bcc3c:Idiophones/Struck Idiophones/Tambourine 1/Tamb1_Hit_v2_rr1_Mid.wav",
+  "note": 24
+ }
+}

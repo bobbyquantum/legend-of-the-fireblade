@@ -1,0 +1,95 @@
+# Builds the Godot version for the web (HTML5, single-threaded so it needs no
+# special server headers) with the CRT television screen (godot/web.tscn).
+# The build is uploaded as the run's artifact; on main it also replaces the
+# "web-latest" release. Unzip it and serve the folder with any web server,
+# e.g. `python3 -m http.server`, then open http://localhost:8000/.
+# The engine is shipped gzipped (index.wasm.gz: the plain file is ~34 MiB, over
+# Cloudflare Pages' 25 MiB a file); the page inflates it (godot/web/shell.html).
+# pages.yml puts this same folder on Cloudflare Pages.
+name: Web build
+
+on:
+  push:
+    branches: [main]
+    paths: ["godot/**", "tools/assets/godot_keep_imports.py", LICENSE, LICENSE-ASSETS, CREDITS.md, ".github/workflows/web.yml"]
+  pull_request:
+    paths: ["godot/**", "tools/assets/godot_keep_imports.py", LICENSE, LICENSE-ASSETS, CREDITS.md, ".github/workflows/web.yml"]
+  workflow_dispatch:
+  workflow_call:      # release.yml
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.3"
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Godot
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}
+
+      - name: Download Godot and export templates
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          base=https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable
+          mkdir -p ~/godot ~/.local/share/godot/export_templates
+          curl -sSL -o /tmp/g.zip $base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
+          unzip -q /tmp/g.zip -d ~/godot
+          curl -sSL -o /tmp/t.tpz $base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz
+          unzip -q /tmp/t.tpz -d /tmp/tpl
+          mv /tmp/tpl/templates ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+
+      - name: Export for the web
+        run: |
+          G=~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64
+          python3 tools/assets/godot_keep_imports.py
+          mkdir -p build/web
+          $G --headless --path godot --import || true
+          $G --headless --path godot --export-release Web ../build/web/index.html
+          cp godot/shared/licences.txt LICENSE LICENSE-ASSETS CREDITS.md build/web/
+          cp godot/web/404.html build/web/
+          gzip -9 build/web/index.wasm
+          ls -l build/web
+          # every file must fit Cloudflare Pages (25 MiB)
+          big=$(find build/web -type f -size +25M)
+          if [ -n "$big" ]; then echo "Too big for Cloudflare Pages: $big"; exit 1; fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fireblade-web
+          path: build/web
+
+  publish:
+    needs: web
+    if: github.ref == 'refs/heads/main' && github.workflow == 'Web build'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: fireblade-web
+          path: web
+
+      - name: Publish to the web-latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          zip -qr fireblade-web.zip web
+          gh release delete web-latest --yes --cleanup-tag || true
+          gh release create web-latest fireblade-web.zip \
+            --target "$GITHUB_SHA" \
+            --title "Web build (latest main)" \
+            --notes "Built from ${GITHUB_SHA::7}. Unzip, run \`python3 -m http.server\` inside the web folder and open http://localhost:8000/." \
+            --prerelease

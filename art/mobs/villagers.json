@@ -1,0 +1,16 @@
+{
+ "kind": "npc",
+ "cell": [
+  64,
+  64
+ ],
+ "frames": [
+  "shop0",
+  "shop1",
+  "old0",
+  "old1",
+  "young0",
+  "young1"
+ ],
+ "scale": 0.1283
+}

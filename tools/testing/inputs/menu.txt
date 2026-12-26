@@ -1,0 +1,22 @@
+# The start menu: round its first page and back, START GAME, down to Old School, past the cards and into the town; there
+# she stands about, falls to the orcs, and gives in to them till her continues are gone and the menu comes back.
+30 -
+2 A
+20 -
+2 D
+10 -
+2 D
+10 -
+2 A
+20 -
+2 U
+10 -
+2 D
+10 -
+2 D
+10 -
+2 A
+30 -
+2 DA
+10 -
+300 R

@@ -1,0 +1,38 @@
+# Kaela's specials: a double-tap flame dash, a down-forward fireball, a down-then-forward
+# fireball, the rising flame strike (forward, down, down-forward + fire), a charged ice shard, a charged water
+# wave (charge, push forward, let go), a tapped down + fire fireball, then a slash combo with the Fireblade's
+# embers. Played on stage 34 (the keep: Fireblade, Frostbite and the monks' scroll).
+20 -
+2 R
+3 -
+2 R
+40 -
+1 RD
+1 RDA
+30 -
+4 D
+3 R
+1 RA
+40 -
+6 R
+4 D
+2 RDA
+60 -
+1 D
+30 DA
+40 -
+200 -
+1 D
+30 DA
+3 R
+80 -
+2 L
+1 LDA
+1 -
+60 -
+2 A
+8 -
+2 A
+8 -
+2 A
+40 -

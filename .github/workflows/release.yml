@@ -1,0 +1,86 @@
+# Makes a DRAFT release: the game disks (Amiga 1200 and 500) and a zip of the web version, and, when their boxes are
+# ticked, the arcade version and the Android APK. Run it by hand (Actions > Release > Run workflow) and give it a
+# version. Nobody else can see the draft until you press Publish on it.
+# docs/releasing.md has the checklist.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version, e.g. 1.0.0"
+        required: true
+      arcade:
+        description: "Add the arcade version (Neo Geo, for MAME)"
+        type: boolean
+        default: true
+      android:
+        description: "Add the Android app"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  amiga:
+    uses: ./.github/workflows/amiga.yml
+  web:
+    uses: ./.github/workflows/web.yml
+    permissions:
+      contents: write
+  neogeo:
+    if: inputs.arcade
+    uses: ./.github/workflows/neogeo.yml
+  android:
+    if: inputs.android
+    uses: ./.github/workflows/android.yml
+    permissions:
+      contents: write
+    secrets: inherit
+
+  draft:
+    needs: [amiga, web, neogeo, android]
+    # (a version left out counts as skipped, which would skip this too)
+    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') && needs.amiga.result == 'success' && needs.web.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+
+      - name: Make the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          ARCADE: ${{ inputs.arcade }}
+          ANDROID: ${{ inputs.android }}
+        run: |
+          mkdir out
+          F="fireblade-$VERSION"
+          # the disks as they are, ready for an emulator, a Gotek or a USB stick
+          mv parts/fireblade-amiga/fireblade.adf "out/$F-a1200.adf"
+          mv parts/fireblade-amiga500/fireblade500-disk1.adf "out/$F-a500-disk1.adf"
+          mv parts/fireblade-amiga500/fireblade500-disk2.adf "out/$F-a500-disk2.adf"
+          mv parts/fireblade-web "$F-web"
+          zip -qr "out/$F-web.zip" "$F-web"
+          cp docs/release-notes.md notes.md
+          if [ "$ARCADE" = true ]; then
+            mv parts/fireblade-arcade "$F-arcade"
+            chmod +x "$F-arcade/play.command"
+            zip -qr "out/$F-arcade.zip" "$F-arcade"
+          else
+            sed -i '/^- \*\*Arcade\*\*/d' notes.md
+          fi
+          if [ "$ANDROID" = true ]; then
+            mv parts/fireblade-apk/fireblade.apk "out/$F-android.apk"
+          else
+            sed -i '/^- \*\*Android\*\*/d' notes.md
+          fi
+          python3 tools/release/check_release.py out/*
+          ls -l out
+          gh release create "v$VERSION" out/* --draft --target "$GITHUB_SHA" \
+            --title "Legend of the Fireblade $VERSION" --notes-file notes.md

@@ -1,0 +1,10 @@
+{
+ "sky": "sky.png",
+ "clouds": [16, 92],
+ "sky_rate": 1,
+ "layers": [
+  {"file": "far.png", "y0": 92, "rate": 2, "bottom": 190},
+  {"file": "near.png", "y0": 184, "rate": 5, "bottom": 266}
+ ],
+ "fx": []
+}

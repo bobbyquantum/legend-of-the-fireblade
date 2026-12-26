@@ -1,0 +1,1285 @@
+{
+ "levels": [
+  "town_0.tmj",
+  "town_1.tmj",
+  "town_2.tmj",
+  "town_3.tmj",
+  "town_4.tmj",
+  "arena_town.tmj",
+  "forest_0.tmj",
+  "forest_1.tmj",
+  "forest_2.tmj",
+  "forest_3.tmj",
+  "forest_b_0.tmj",
+  "forest_b_1.tmj",
+  "forest_b_2.tmj",
+  "forest_b_3.tmj",
+  "forest_b_4.tmj",
+  "arena_forest.tmj",
+  "cave_0.tmj",
+  "cave_1.tmj",
+  "cave_2.tmj",
+  "cave_b_0.tmj",
+  "cave_b_1.tmj",
+  "cave_b_2.tmj",
+  "arena_cave.tmj",
+  "mountain_0.tmj",
+  "mountain_1.tmj",
+  "mountain_2.tmj",
+  "mountain_b_0.tmj",
+  "mountain_b_1.tmj",
+  "mountain_b_2.tmj",
+  "arena_mountain.tmj",
+  "city_0.tmj",
+  "city_1.tmj",
+  "city_2.tmj",
+  "city_3.tmj",
+  "city_b_0.tmj",
+  "city_b_1.tmj",
+  "city_b_2.tmj",
+  "arena_city.tmj",
+  "ice_0.tmj",
+  "ice_1.tmj",
+  "ice_2.tmj",
+  "ice_3.tmj",
+  "ice_b_0.tmj",
+  "ice_b_1.tmj",
+  "ice_b_2.tmj",
+  "arena_ice.tmj",
+  "keep_0.tmj",
+  "keep_1.tmj",
+  "keep_2.tmj",
+  "keep_b_0.tmj",
+  "keep_b_1.tmj",
+  "keep_b_2.tmj",
+  "arena_keep.tmj",
+  "village_forest_0.tmj",
+  "village_cave_0.tmj",
+  "village_mountain_0.tmj",
+  "village_city_0.tmj",
+  "village_ice_0.tmj",
+  "village_keep_0.tmj",
+  "credits_0.tmj",
+  "credits_1.tmj",
+  "credits_2.tmj",
+  "credits_3.tmj"
+ ],
+ "themes": {
+  "village": {
+   "palette": [
+    "#000",
+    "#000",
+    "#28190d",
+    "#694329",
+    "#996a43",
+    "#9d3519",
+    "#f06a24",
+    "#f8bd5b",
+    "#523226",
+    "#786154",
+    "#af9993",
+    "#41231e",
+    "#d22",
+    "#8ad",
+    "#a48c4e",
+    "#fff"
+   ],
+   "sky": [
+    "#000",
+    "#100",
+    "#200",
+    "#300",
+    "#410",
+    "#510",
+    "#620",
+    "#730",
+    "#840",
+    "#950",
+    "#a60",
+    "#b70",
+    "#c80",
+    "#d90",
+    "#ea0",
+    "#fb2"
+   ]
+  },
+  "forest": {
+   "palette": [
+    "#000",
+    "#000",
+    "#50371c",
+    "#75502a",
+    "#ad7f52",
+    "#2b4413",
+    "#587521",
+    "#93b237",
+    "#1e150f",
+    "#676676",
+    "#d9ac7c",
+    "#3d2721",
+    "#d22",
+    "#8ad",
+    "#91653e",
+    "#fff"
+   ],
+   "sky": [
+    "#000",
+    "#013",
+    "#024",
+    "#035",
+    "#146",
+    "#157",
+    "#268",
+    "#379",
+    "#48a",
+    "#59b",
+    "#6ac",
+    "#7bd",
+    "#8cd",
+    "#9cd",
+    "#acd",
+    "#bdd"
+   ]
+  },
+  "cave": {
+   "palette": [
+    "#000",
+    "#000",
+    "#1c101c",
+    "#382730",
+    "#66574d",
+    "#163533",
+    "#25715c",
+    "#3db29b",
+    "#222134",
+    "#4c4144",
+    "#7d7167",
+    "#2a1c20",
+    "#e62",
+    "#8ad",
+    "#aa937d",
+    "#fff"
+   ],
+   "sky": [
+    "#000",
+    "#000",
+    "#001",
+    "#001",
+    "#011",
+    "#012",
+    "#012",
+    "#112",
+    "#112",
+    "#113",
+    "#123",
+    "#123",
+    "#223",
+    "#224",
+    "#234",
+    "#235"
+   ]
+  },
+  "mountain": {
+   "palette": [
+    "#000",
+    "#000",
+    "#6d7c94",
+    "#c6b4a6",
+    "#ded2c6",
+    "#6c4934",
+    "#8b7955",
+    "#88cc99",
+    "#566e8f",
+    "#90a2b5",
+    "#bed9f0",
+    "#37292a",
+    "#d22",
+    "#8ad",
+    "#b7906c",
+    "#fff"
+   ],
+   "sky": [
+    "#000",
+    "#37c",
+    "#38c",
+    "#48d",
+    "#49d",
+    "#5ad",
+    "#6ad",
+    "#7be",
+    "#8be",
+    "#9ce",
+    "#ace",
+    "#bde",
+    "#cde",
+    "#def",
+    "#eef",
+    "#fff"
+   ]
+  },
+  "city": {
+   "palette": [
+    "#000",
+    "#000",
+    "#272135",
+    "#363243",
+    "#545672",
+    "#1a3928",
+    "#e7d26d",
+    "#8b6f58",
+    "#4c3469",
+    "#584642",
+    "#6e76a0",
+    "#1b1126",
+    "#d22",
+    "#8ad",
+    "#c0a261",
+    "#fff"
+   ],
+   "sky": [
+    "#000",
+    "#101",
+    "#112",
+    "#112",
+    "#213",
+    "#223",
+    "#224",
+    "#324",
+    "#335",
+    "#335",
+    "#435",
+    "#446",
+    "#546",
+    "#557",
+    "#657",
+    "#668"
+   ]
+  },
+  "ice": {
+   "palette": [
+    "#000",
+    "#000",
+    "#273451",
+    "#4a658f",
+    "#c5b8bc",
+    "#9494a2",
+    "#c2ddec",
+    "#ecfdfe",
+    "#3c4b69",
+    "#6581a5",
+    "#97c9f6",
+    "#1b1e32",
+    "#d22",
+    "#8ad",
+    "#6392cb",
+    "#fff"
+   ],
+   "sky": [
+    "#000",
+    "#012",
+    "#013",
+    "#024",
+    "#025",
+    "#136",
+    "#147",
+    "#258",
+    "#369",
+    "#47a",
+    "#58b",
+    "#69c",
+    "#7ad",
+    "#8be",
+    "#9ce",
+    "#adf"
+   ]
+  },
+  "keep": {
+   "palette": [
+    "#000",
+    "#000",
+    "#210e17",
+    "#671c1f",
+    "#733284",
+    "#350335",
+    "#942a28",
+    "#b350cd",
+    "#3c1d23",
+    "#524148",
+    "#82646e",
+    "#210021",
+    "#d22",
+    "#8ad",
+    "#d69bc0",
+    "#fff"
+   ],
+   "sky": [
+    "#000",
+    "#000",
+    "#101",
+    "#101",
+    "#102",
+    "#202",
+    "#203",
+    "#303",
+    "#304",
+    "#404",
+    "#405",
+    "#505",
+    "#506",
+    "#606",
+    "#617",
+    "#717"
+   ]
+  },
+  "card": {
+   "palette": [
+    "#000",
+    "#000",
+    "#320",
+    "#642",
+    "#964",
+    "#a20",
+    "#e60",
+    "#fc4",
+    "#433",
+    "#766",
+    "#a99",
+    "#422",
+    "#d22",
+    "#8ad",
+    "#6a4",
+    "#fff"
+   ],
+   "sky": [
+    "#000",
+    "#000",
+    "#001",
+    "#001",
+    "#002",
+    "#002",
+    "#003",
+    "#003",
+    "#004",
+    "#004",
+    "#005",
+    "#005",
+    "#006",
+    "#006",
+    "#007",
+    "#007"
+   ]
+  }
+ },
+ "theme_order": [
+  "village",
+  "forest",
+  "cave",
+  "mountain",
+  "city",
+  "ice",
+  "keep",
+  "card"
+ ],
+ "bosses": [
+  "orc_chief",
+  "tree_vine",
+  "rock_monster",
+  "wind_spirit",
+  "storm_lord",
+  "sister",
+  "warlock"
+ ],
+ "stages": [
+  {
+   "kind": "title",
+   "reward": [],
+   "lines": [
+    "LEGEND OF THE",
+    "FIREBLADE",
+    "",
+    "PRESS FIRE"
+   ],
+   "cut": [
+    "T00"
+   ],
+   "caption": [
+    "",
+    "PRESS FIRE",
+    "",
+    ""
+   ]
+  },
+  {
+   "kind": "card",
+   "reward": [],
+   "lines": [
+    "Kaela grew up in a quiet town at the",
+    "edge of the great forest, where the",
+    "old elder taught her the sword.",
+    "",
+    "FIRE: next    DOWN + FIRE: skip"
+   ],
+   "cut": [
+    "C01"
+   ],
+   "caption": [
+    "Kaela grew up at the edge of the great",
+    "forest, where the old elder taught",
+    "her the sword.",
+    "FIRE: next    DOWN + FIRE: skip"
+   ]
+  },
+  {
+   "kind": "card",
+   "reward": [],
+   "lines": [
+    "Then the armies of darkness came out",
+    "of the north, and the town burned.",
+    "",
+    "LEFT/RIGHT run   UP jump   FIRE sword",
+    "DOWN duck  DOWN + LEFT/RIGHT dodge"
+   ],
+   "cut": [
+    "C02"
+   ],
+   "caption": [
+    "Then the armies of darkness came out",
+    "of the north, and the town burned.",
+    "LEFT/RIGHT run  UP jump  FIRE sword",
+    "DOWN duck  DOWN + LEFT/RIGHT dodge"
+   ]
+  },
+  {
+   "kind": "card",
+   "reward": [],
+   "lines": [
+    "In the smoke the dying elder takes her",
+    "hand.",
+    "",
+    "\"Find the Fireblade, child. Only its",
+    "flame can stand against the dark. Now",
+    "run, before they find you!\"",
+    "",
+    "With only a wooden sword, Kaela must",
+    "fight her way out."
+   ],
+   "map": 0,
+   "cut": [
+    "C03"
+   ],
+   "caption": [
+    "\"Find the Fireblade, child. Only its",
+    "flame can stand against the dark.\"",
+    "",
+    "With a wooden sword, Kaela runs."
+   ]
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 0
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 5
+  },
+  {
+   "kind": "card",
+   "reward": [
+    "heal"
+   ],
+   "lines": [
+    "The orc chief falls, and Kaela slips",
+    "out through the burning gate and into",
+    "the great forest.",
+    "",
+    "Too high to jump? Leap at the ledge",
+    "and hold toward it to climb.",
+    "DOWN at an edge: hang, then drop.",
+    "DOWN as you land: roll out of a fall."
+   ],
+   "map": 1,
+   "cut": [
+    "C04"
+   ],
+   "caption": [
+    "The orc chief falls. Kaela slips out",
+    "through the burning gate, into the",
+    "great forest.",
+    "Leap at a ledge and hold: climb."
+   ]
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 6
+  },
+  {
+   "kind": "card",
+   "reward": [
+    "heal"
+   ],
+   "lines": [
+    "Hollow Oak, a woodcutters' hamlet.",
+    "",
+    "Bread and a warm fire. They whisper",
+    "that the oldest tree in the deep",
+    "wood has woken."
+   ],
+   "cut": [
+    "C05"
+   ],
+   "caption": [
+    "Hollow Oak. Bread and a warm fire",
+    "with the woodcutters.",
+    "",
+    "The oldest tree has woken, they say."
+   ]
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 53
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 10
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 15
+  },
+  {
+   "kind": "card",
+   "reward": [
+    "heal"
+   ],
+   "lines": [
+    "The old tree falls silent. A wisp of",
+    "pale light appears, and leads her to",
+    "the mouth of a cave.",
+    "",
+    "Hearts hidden off the path make her",
+    "stronger. Look high and low."
+   ],
+   "map": 2,
+   "cut": [
+    "C06"
+   ],
+   "caption": [
+    "The old tree falls silent. A wisp of",
+    "light leads her to a cave.",
+    "",
+    "Hidden hearts make her stronger."
+   ]
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 16
+  },
+  {
+   "kind": "card",
+   "reward": [
+    "heal"
+   ],
+   "lines": [
+    "A miners' camp, deep underground.",
+    "",
+    "Lanterns, hot soup, and a map of the",
+    "lower tunnels, where something glows."
+   ],
+   "cut": [
+    "C07"
+   ],
+   "caption": [
+    "A miners' camp, deep underground.",
+    "Hot soup, and a map of the lower",
+    "tunnels, where something glows."
+   ]
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 54
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 19
+  },
+  {
+   "kind": "card",
+   "reward": [
+    "inline"
+   ],
+   "lines": [
+    "Deep in the tunnels the Fireblade",
+    "waits. As she grips it, its flame",
+    "wakes in her blood.",
+    "",
+    "FIREBALL: DOWN-FORWARD + FIRE.",
+    "RISING FLAME: FORWARD, DOWN,",
+    "DOWN-FORWARD + FIRE.",
+    "Its flame burns through thorns."
+   ],
+   "cut": [
+    "C08"
+   ],
+   "caption": [
+    "The Fireblade! Its flame wakes in her",
+    "blood. DOWN-FORWARD + FIRE: fireball.",
+    "FORWARD, DOWN, DOWN-FORWARD + FIRE:",
+    "a rising flame strike. Burns thorns."
+   ],
+   "pickup": "blade"
+  },
+  {
+   "kind": "card",
+   "reward": [
+    "heal",
+    "fire"
+   ],
+   "lines": [
+    "As she climbs out of the depths, a",
+    "voice whispers: \"Your sister, Neve,",
+    "lives. Raised by the warlock, she",
+    "carries the Frostbite dagger.\"",
+    "",
+    "Then the cave begins to shake..."
+   ],
+   "cut": [
+    "C09"
+   ],
+   "caption": [
+    "As she leaves the depths, a voice",
+    "whispers: \"Your sister Neve lives.",
+    "Raised by the warlock, she carries",
+    "the Frostbite dagger.\""
+   ]
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 22
+  },
+  {
+   "kind": "card",
+   "reward": [
+    "heal"
+   ],
+   "lines": [
+    "Village of Highcrag.",
+    "",
+    "The miners cheer as Kaela climbs out",
+    "of the tunnels.",
+    "",
+    "An old miner tells of a scroll the",
+    "fire monks left on the mountain path,",
+    "up where the wind howls."
+   ],
+   "map": 3,
+   "cut": [
+    "C10"
+   ],
+   "caption": [
+    "Village of Highcrag. An old miner",
+    "tells of a scroll the fire monks",
+    "left up on the windy mountain path."
+   ]
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 23
+  },
+  {
+   "kind": "card",
+   "reward": [
+    "heal"
+   ],
+   "lines": [
+    "A shepherds' hut on the high pass.",
+    "",
+    "By the fire she studies the monks'",
+    "scroll while the wind howls outside."
+   ],
+   "cut": [
+    "C11"
+   ],
+   "caption": [
+    "A shepherds' hut on the high pass.",
+    "By the fire she studies the monks'",
+    "scroll while the wind howls outside."
+   ]
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 55
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 26
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 29
+  },
+  {
+   "kind": "card",
+   "reward": [
+    "heal"
+   ],
+   "lines": [
+    "Village of Ravensford.",
+    "",
+    "The winds fall quiet. Below the peaks",
+    "lies the dark city, under a sky full",
+    "of thunder."
+   ],
+   "map": 4,
+   "cut": [
+    "C12"
+   ],
+   "caption": [
+    "Village of Ravensford. Below the",
+    "peaks lies the dark city, under a",
+    "sky full of thunder."
+   ]
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 30
+  },
+  {
+   "kind": "card",
+   "reward": [
+    "heal"
+   ],
+   "lines": [
+    "A hidden inn on the city's edge.",
+    "",
+    "Rebels hide her for the night and",
+    "speak of the storm lord in the square."
+   ],
+   "cut": [
+    "C13"
+   ],
+   "caption": [
+    "A hidden inn on the city's edge.",
+    "Rebels speak of the storm lord",
+    "in the square."
+   ]
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 56
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 34
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 37
+  },
+  {
+   "kind": "card",
+   "reward": [
+    "heal"
+   ],
+   "lines": [
+    "The storm breaks. To the north stands",
+    "the frozen tower, where her sister",
+    "Neve waits."
+   ],
+   "map": 5,
+   "cut": [
+    "C14"
+   ],
+   "caption": [
+    "The storm breaks. To the north",
+    "stands the frozen tower, where her",
+    "sister Neve waits."
+   ]
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 38
+  },
+  {
+   "kind": "card",
+   "reward": [
+    "heal"
+   ],
+   "lines": [
+    "A frozen hermitage at the tower's",
+    "foot.",
+    "",
+    "An old monk warms her hands. \"Neve",
+    "is near. Do not hate her.\""
+   ],
+   "cut": [
+    "C15"
+   ],
+   "caption": [
+    "A frozen hermitage.",
+    "\"Neve is near,\" says the old monk.",
+    "\"Do not hate her.\""
+   ]
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 57
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 42
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 45
+  },
+  {
+   "kind": "card",
+   "reward": [
+    "heal",
+    "ice"
+   ],
+   "lines": [
+    "Neve lies beaten, but alive.",
+    "",
+    "\"He lied to us both,\" she whispers,",
+    "and gives Kaela the Frostbite dagger.",
+    "",
+    "Fire and ice, and the flow of water,",
+    "now answer her call. Only the dark",
+    "keep remains.",
+    "",
+    "HOLD DOWN + FIRE: charge ice, let go.",
+    "Charged, push FORWARD, let go: a",
+    "water wave. It puts out fire walls."
+   ],
+   "map": 6,
+   "cut": [
+    "C16"
+   ],
+   "caption": [
+    "\"He lied to us both.\" Neve gives her",
+    "the Frostbite. HOLD DOWN + FIRE: ice.",
+    "Charged, push FORWARD, let go: a",
+    "water wave. It puts out fire walls."
+   ]
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 46
+  },
+  {
+   "kind": "card",
+   "reward": [
+    "heal"
+   ],
+   "lines": [
+    "A ruined chapel by the keep's walls.",
+    "",
+    "Kaela kneels in the ashes, and fire",
+    "and ice stir as one within her."
+   ],
+   "cut": [
+    "C17"
+   ],
+   "caption": [
+    "A ruined chapel by the keep's walls.",
+    "Fire and ice stir as one within her."
+   ]
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 58
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 49
+  },
+  {
+   "kind": "level",
+   "reward": [],
+   "level": 52
+  },
+  {
+   "kind": "card",
+   "reward": [],
+   "lines": [
+    "The warlock falls, and his dark tower",
+    "crumbles.",
+    "",
+    "Earth, wind and thunder are free",
+    "again."
+   ],
+   "cut": [
+    "C18"
+   ],
+   "caption": [
+    "The warlock falls, and his dark",
+    "tower crumbles. Earth, wind and",
+    "thunder are free again."
+   ]
+  },
+  {
+   "kind": "card",
+   "reward": [],
+   "lines": [
+    "Fire, ice and water answer her as one.",
+    "Kaela brings the elements into harmony",
+    "and releases her power."
+   ],
+   "cut": [
+    "C19"
+   ],
+   "caption": [
+    "Fire, ice and water answer her as",
+    "one. Kaela brings the elements into",
+    "harmony."
+   ]
+  },
+  {
+   "kind": "card",
+   "reward": [],
+   "lines": [
+    "The sisters return home together, and",
+    "they build the town anew.",
+    "",
+    "The land lives in peace."
+   ],
+   "cut": [
+    "C20"
+   ],
+   "caption": [
+    "The sisters return home together,",
+    "and build the town anew.",
+    "",
+    "The land lives in peace."
+   ]
+  },
+  {
+   "kind": "end",
+   "reward": [],
+   "lines": [
+    "THE END",
+    "",
+    "",
+    "",
+    "Thank you for playing",
+    "",
+    "PRESS FIRE"
+   ]
+  },
+  {
+   "kind": "card",
+   "reward": [
+    "inline"
+   ],
+   "pickup": "spin",
+   "lines": [
+    "On an old stone deep in the wood lies",
+    "the swordmaster's tome.",
+    "",
+    "WHIRLWIND CUT: HOLD FIRE until she",
+    "glows, then let go. Her blade sweeps",
+    "all round her."
+   ],
+   "cut": [
+    "C21"
+   ],
+   "caption": [
+    "The swordmaster's tome! HOLD FIRE",
+    "until she glows, then let go: a",
+    "WHIRLWIND CUT strikes all round her."
+   ]
+  },
+  {
+   "kind": "card",
+   "reward": [
+    "inline"
+   ],
+   "pickup": "dash",
+   "lines": [
+    "High on the pass, at the fire monks'",
+    "shrine, lies their scroll.",
+    "",
+    "FLAME DASH: tap FORWARD twice.",
+    "It smashes cracked rock and burns",
+    "through thorns."
+   ],
+   "cut": [
+    "C22"
+   ],
+   "caption": [
+    "The fire monks' scroll! Tap FORWARD",
+    "twice: the FLAME DASH. It smashes",
+    "cracked rock and burns through thorns."
+   ]
+  },
+  {
+   "kind": "credits",
+   "reward": []
+  }
+ ],
+ "area_of": {
+  "town_0.tmj": "town.tmj",
+  "town_1.tmj": "town.tmj",
+  "town_2.tmj": "town.tmj",
+  "town_3.tmj": "town.tmj",
+  "town_4.tmj": "town.tmj",
+  "forest_0.tmj": "forest.tmj",
+  "forest_1.tmj": "forest.tmj",
+  "forest_2.tmj": "forest.tmj",
+  "forest_3.tmj": "forest.tmj",
+  "forest_b_0.tmj": "forest_b.tmj",
+  "forest_b_1.tmj": "forest_b.tmj",
+  "forest_b_2.tmj": "forest_b.tmj",
+  "forest_b_3.tmj": "forest_b.tmj",
+  "forest_b_4.tmj": "forest_b.tmj",
+  "cave_0.tmj": "cave.tmj",
+  "cave_1.tmj": "cave.tmj",
+  "cave_2.tmj": "cave.tmj",
+  "cave_b_0.tmj": "cave_b.tmj",
+  "cave_b_1.tmj": "cave_b.tmj",
+  "cave_b_2.tmj": "cave_b.tmj",
+  "mountain_0.tmj": "mountain.tmj",
+  "mountain_1.tmj": "mountain.tmj",
+  "mountain_2.tmj": "mountain.tmj",
+  "mountain_b_0.tmj": "mountain_b.tmj",
+  "mountain_b_1.tmj": "mountain_b.tmj",
+  "mountain_b_2.tmj": "mountain_b.tmj",
+  "city_0.tmj": "city.tmj",
+  "city_1.tmj": "city.tmj",
+  "city_2.tmj": "city.tmj",
+  "city_3.tmj": "city.tmj",
+  "city_b_0.tmj": "city_b.tmj",
+  "city_b_1.tmj": "city_b.tmj",
+  "city_b_2.tmj": "city_b.tmj",
+  "ice_0.tmj": "ice.tmj",
+  "ice_1.tmj": "ice.tmj",
+  "ice_2.tmj": "ice.tmj",
+  "ice_3.tmj": "ice.tmj",
+  "ice_b_0.tmj": "ice_b.tmj",
+  "ice_b_1.tmj": "ice_b.tmj",
+  "ice_b_2.tmj": "ice_b.tmj",
+  "keep_0.tmj": "keep.tmj",
+  "keep_1.tmj": "keep.tmj",
+  "keep_2.tmj": "keep.tmj",
+  "keep_b_0.tmj": "keep_b.tmj",
+  "keep_b_1.tmj": "keep_b.tmj",
+  "keep_b_2.tmj": "keep_b.tmj",
+  "village_forest_0.tmj": "village_forest.tmj",
+  "village_cave_0.tmj": "village_cave.tmj",
+  "village_mountain_0.tmj": "village_mountain.tmj",
+  "village_city_0.tmj": "village_city.tmj",
+  "village_ice_0.tmj": "village_ice.tmj",
+  "village_keep_0.tmj": "village_keep.tmj"
+ },
+ "boss_titles": [
+  "THE ORC WARLORD",
+  "THE ELDER TREANT",
+  "THE ROCK GOLEM",
+  "THE WIND HARPY",
+  "THE STORM LORD",
+  "NEVE OF FROST",
+  "THE WARLOCK"
+ ],
+ "village_talk": {
+  "14": [
+   "Leap the old tree's roots: they stick!",
+   "Grunts drop jewels. Spend them here!"
+  ],
+  "15": [
+   "Bat the golem's boulders back at him!",
+   "A potion saves you from one bad fall."
+  ],
+  "16": [
+   "Fire monks left a scroll up the path.",
+   "The griffin crashes if his dive misses"
+  ],
+  "17": [
+   "Lure the storm lord's bolt onto him!",
+   "Sharper blades cut storm-men faster."
+  ],
+  "18": [
+   "Neve was a gentle child, they say.",
+   "Meet Neve's charge with your blade!"
+  ],
+  "19": [
+   "Fire and ice together can stop him.",
+   "Strike the warlock's orbs back at him!"
+  ]
+ },
+ "credits": [
+  {
+   "level": 59,
+   "stop": 1472,
+   "cue": 9999,
+   "end": 1572,
+   "notes": [
+    [
+     0,
+     "Made by beings of both kinds."
+    ],
+    [
+     128,
+     "claude make an amiga game, no mistakes"
+    ],
+    [
+     258,
+     "fix this mistake (x200)"
+    ],
+    [
+     368,
+     "Shouted \"action!\" Got an action game."
+    ],
+    [
+     592,
+     "Sorry about the village."
+    ],
+    [
+     800,
+     "\"Bigger hair.\" (Sixteen times.)"
+    ],
+    [
+     1024,
+     "Never once asked for coffee."
+    ],
+    [
+     1392,
+     "Apply within. Quickly, please."
+    ]
+   ]
+  },
+  {
+   "level": 60,
+   "stop": 1408,
+   "cue": 9999,
+   "end": 1508,
+   "notes": [
+    [
+     0,
+     "Four channels. No ears."
+    ],
+    [
+     256,
+     "Every sword is made of sums."
+    ],
+    [
+     496,
+     "The only real violins in the building."
+    ],
+    [
+     800,
+     "Please count the fingers again."
+    ],
+    [
+     992,
+     "Millions of colours in. Fifteen out."
+    ],
+    [
+     1264,
+     "She walked before she could run."
+    ]
+   ]
+  },
+  {
+   "level": 61,
+   "stop": 1536,
+   "cue": 9999,
+   "end": 1636,
+   "notes": [
+    [
+     0,
+     "Mostly pits."
+    ],
+    [
+     256,
+     "The rest? An engine forged by hand."
+    ],
+    [
+     464,
+     "Found every pit in person."
+    ],
+    [
+     704,
+     "Beat every boss. Felt nothing."
+    ],
+    [
+     944,
+     "The Elder Treant left one star."
+    ],
+    [
+     1184,
+     "Did all her own falling."
+    ],
+    [
+     1408,
+     "Lovely chap off set."
+    ]
+   ]
+  },
+  {
+   "level": 62,
+   "stop": 1280,
+   "cue": 1500,
+   "end": 1850,
+   "notes": [
+    [
+     0,
+     "One sandwich: 150 gold."
+    ],
+    [
+     112,
+     "Held the lantern. Was the lantern."
+    ],
+    [
+     304,
+     "The typeface you're reading right now."
+    ],
+    [
+     528,
+     "Only it makes it possible."
+    ],
+    [
+     752,
+     "For playing. Or for finding this menu."
+    ],
+    [
+     1088,
+     ""
+    ],
+    [
+     1500,
+     ""
+    ],
+    [
+     1640,
+     "(He's a stunt double. He's fine.)"
+    ]
+   ]
+  }
+ ]
+}

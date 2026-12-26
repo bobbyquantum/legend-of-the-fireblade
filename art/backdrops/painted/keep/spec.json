@@ -1,0 +1,73 @@
+{
+ "sky": "sky.png",
+ "glow": [
+  [
+   110,
+   "#291428"
+  ],
+  [
+   140,
+   "#40162c"
+  ],
+  [
+   170,
+   "#6a1a34"
+  ],
+  [
+   188,
+   "#531530"
+  ]
+ ],
+ "sky_rate": 1,
+ "sky_fill": {
+  "file": "sky.png",
+  "crop": [
+   0,
+   0.8
+  ],
+  "bottom": 126,
+  "extend_up": true,
+  "fade": 18
+ },
+ "layers": [
+  {
+   "file": "mid.png",
+   "y0": 114,
+   "rate": 3,
+   "bottom": 214,
+   "pin": [
+    "#fff0a0",
+    "#ffa030",
+    "#e05010"
+   ]
+  },
+  {
+   "file": "near.png",
+   "y0": 188,
+   "rate": 6,
+   "bottom": 222
+  }
+ ],
+ "fx": [
+  {
+   "kind": "flicker",
+   "band": 1,
+   "index": 15,
+   "to": "#ffffff"
+  },
+  {
+   "kind": "flicker",
+   "band": 1,
+   "index": 14,
+   "to": "#ffe080",
+   "phase": 7
+  },
+  {
+   "kind": "flicker",
+   "band": 1,
+   "index": 13,
+   "to": "#ff8040",
+   "phase": 13
+  }
+ ]
+}

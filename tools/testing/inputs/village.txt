@@ -1,0 +1,12 @@
+# Back to the village to shop (parity case "43v", from the final arena): fire on the pause map ("V"), walk out of
+# the village's gate, back in the arena; then die three times, and from game over pick the village again
+30 -
+1 V
+1200 R
+2400 R
+60 -
+1 D
+5 -
+1 A
+400 R
+200 -

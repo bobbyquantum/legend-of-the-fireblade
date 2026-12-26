@@ -1,0 +1,59 @@
+{
+ "about": "The credits' script: tools/levels/credits.py makes the rooms (credits_N.tmj) from it. In each room the letters stand in the air as things to climb: x is a column, y the row of the role (the name takes the two rows below it). note is the line across the top (a list: one after another) while they go by (40 letters at most). mobs: kind (w walker, v flyer, S O A villagers), column, the row of the ground or letters under it (a flyer's own row). They wait in the wings till the screen gets to them, or till the tick cue.",
+ "rooms": [
+  {
+   "theme": "village", "width": 112, "ground": "#",
+   "items": [
+    {"x": 6, "y": 6, "role": "LEGEND OF THE", "name": "FIREBLADE", "note": "Made by beings of both kinds."},
+    {"x": 21, "y": 9, "role": "ORIGINAL IDEA", "name": "BOBBY QUANTUM", "note": ["claude make an amiga game, no mistakes", "fix this mistake (x200)"]},
+    {"x": 36, "y": 6, "role": "DIRECTOR", "name": "BOBBY QUANTUM", "note": "Shouted \"action!\" Got an action game."},
+    {"x": 50, "y": 3, "role": "STORY", "name": "BOBBY QUANTUM", "note": "Sorry about the village."},
+    {"x": 63, "y": 9, "role": "ART DIRECTOR", "name": "BOBBY QUANTUM", "note": "\"Bigger hair.\" (Sixteen times.)"},
+    {"x": 77, "y": 6, "role": "CODE", "name": "CLAUDE OPUS 5.5 & 5.6", "note": "Never once asked for coffee."},
+    {"x": 100, "y": 9, "role": "FIRE SAFETY", "name": "VACANT", "note": "Apply within. Quickly, please."}
+   ],
+   "mobs": [["w", 24, 14], ["w", 30, 10], ["v", 40, 11], ["w", 44, 7], ["w", 56, 14], ["w", 60, 14], ["w", 72, 10], ["v", 76, 4],
+            ["w", 84, 14], ["w", 91, 7], ["w", 98, 14], ["v", 104, 5]]
+  },
+  {
+   "theme": "cave", "width": 108, "ground": "#",
+   "items": [
+    {"x": 5, "y": 6, "role": "MUSIC", "name": "CLAUDE OPUS 5.5 & 5.6", "note": "Four channels. No ears."},
+    {"x": 29, "y": 9, "role": "SOUND EFFECTS", "name": "CLAUDE OPUS", "note": "Every sword is made of sums."},
+    {"x": 44, "y": 6, "role": "INSTRUMENTS", "name": "VERSILIAN STUDIOS", "note": "The only real violins in the building."},
+    {"x": 63, "y": 9, "role": "PICTURES", "name": "GPT IMAGE", "note": "Please count the fingers again."},
+    {"x": 75, "y": 6, "role": "PAINT SUPPLIES", "name": "ELEVENLABS", "note": "Millions of colours in. Fifteen out."},
+    {"x": 92, "y": 9, "role": "FIRST STEPS", "name": "QUATERNIUS", "note": "She walked before she could run."}
+   ],
+   "mobs": [["w", 20, 7], ["w", 28, 14], ["v", 33, 4], ["w", 38, 10], ["w", 48, 14], ["w", 55, 7], ["v", 62, 5], ["w", 68, 14],
+            ["w", 73, 14], ["w", 82, 7], ["v", 90, 4], ["w", 98, 10]]
+  },
+  {
+   "theme": "forest", "width": 116, "ground": "#",
+   "items": [
+    {"x": 5, "y": 6, "role": "LEVELS AND PITS", "name": "CLAUDE OPUS 5.5 & 5.6", "note": "Mostly pits."},
+    {"x": 29, "y": 9, "role": "WEB + PHONE", "name": "GODOT", "note": "The rest? An engine forged by hand."},
+    {"x": 42, "y": 6, "role": "PLAYTESTER", "name": "BOBBY QUANTUM", "note": "Found every pit in person."},
+    {"x": 57, "y": 3, "role": "OTHER PLAYTESTER", "name": "A BOT", "note": "Beat every boss. Felt nothing."},
+    {"x": 72, "y": 9, "role": "TREE SURGEON", "name": "KAELA", "note": "The Elder Treant left one star."},
+    {"x": 87, "y": 6, "role": "STUNTS", "name": "ALSO KAELA", "note": "Did all her own falling."},
+    {"x": 101, "y": 9, "role": "VILLAIN", "name": "THE WARLOCK", "note": "Lovely chap off set."}
+   ],
+   "mobs": [["w", 21, 7], ["w", 28, 14], ["v", 36, 4], ["w", 40, 14], ["w", 47, 7], ["v", 54, 10], ["w", 64, 14], ["w", 70, 14],
+            ["w", 78, 10], ["v", 84, 4], ["w", 93, 7], ["w", 106, 10]]
+  },
+  {
+   "theme": "forest", "width": 106, "ground": "#", "stop": 80, "cue": 1500, "end": 1850,
+   "items": [
+    {"x": 6, "y": 6, "role": "CATERING", "name": "THE TRADER", "note": "One sandwich: 150 gold."},
+    {"x": 20, "y": 9, "role": "BEST BOY", "name": "THE WISP", "note": "Held the lantern. Was the lantern."},
+    {"x": 32, "y": 6, "role": "SMALL PRINT", "name": "MISC FIXED", "note": "The typeface you're reading right now."},
+    {"x": 46, "y": 9, "role": "THANKS TO", "name": "THE AMIGA", "note": "Only it makes it possible."},
+    {"x": 60, "y": 6, "role": "BUT MOSTLY", "name": "YOU", "note": "For playing. Or for finding this menu."},
+    {"x": 81, "y": 2, "lines": ["NO NATURAL OR", "ARTIFICIAL BEINGS", "WERE HARMED DURING", "THE PRODUCTION OF", "THIS GAME"], "note": ""}
+   ],
+   "late": [[1500, ""], [1640, "(He's a stunt double. He's fine.)"]],
+   "mobs": [["S", 10, 14], ["O", 17, 14], ["w", 28, 14], ["w", 36, 7], ["v", 44, 4], ["w", 51, 14], ["v", 58, 10], ["A", 70, 14], ["w", 103, 14]]
+  }
+ ]
+}
