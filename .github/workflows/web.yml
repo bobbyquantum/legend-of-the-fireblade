@@ -4,8 +4,8 @@
 # "web-latest" release. Unzip it and serve the folder with any web server,
 # e.g. `python3 -m http.server`, then open http://localhost:8000/.
 # The engine is shipped gzipped (index.wasm.gz: the plain file is ~34 MiB, over
-# Cloudflare Pages' 25 MiB a file); the page inflates it (godot/web/shell.html).
-# pages.yml puts this same folder on Cloudflare Pages.
+# Cloudflare's 25 MiB a file); the page inflates it (godot/web/shell.html).
+# deploy-web.yml puts a release's copy of this folder on Cloudflare (docs/cloudflare.md).
 name: Web build
 
 on:
