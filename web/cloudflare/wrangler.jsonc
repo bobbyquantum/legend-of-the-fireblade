@@ -1,0 +1,16 @@
+// Cloudflare Worker that serves the web version at fireblade.quantum.observer
+// (static assets only, no code). .github/workflows/pages.yml unpacks a
+// release's fireblade-web.zip into ./site next to this file and runs
+// `wrangler deploy` here.
+{
+  "name": "fireblade",
+  "compatibility_date": "2025-07-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "fireblade.quantum.observer", "custom_domain": true }
+  ],
+  "workers_dev": false
+}
