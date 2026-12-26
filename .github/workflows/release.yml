@@ -60,14 +60,15 @@ jobs:
           ANDROID: ${{ inputs.android }}
         run: |
           mkdir out
-          F="fireblade-$VERSION"
+          # the names stay the same from release to release: the README links to them (releases/latest/download/...)
+          F=fireblade
           # the disks as they are, ready for an emulator, a Gotek or a USB stick
           mv parts/fireblade-amiga/fireblade.adf "out/$F-a1200.adf"
           mv parts/fireblade-amiga500/fireblade500-disk1.adf "out/$F-a500-disk1.adf"
           mv parts/fireblade-amiga500/fireblade500-disk2.adf "out/$F-a500-disk2.adf"
           mv parts/fireblade-web "$F-web"
           zip -qr "out/$F-web.zip" "$F-web"
-          cp docs/release-notes.md notes.md
+          sed "s|DOWNLOADS|$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/v$VERSION|g" docs/release-notes.md > notes.md
           if [ "$ARCADE" = true ]; then
             mv parts/fireblade-arcade "$F-arcade"
             chmod +x "$F-arcade/play.command"
