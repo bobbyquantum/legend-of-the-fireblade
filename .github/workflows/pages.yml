@@ -1,45 +1,64 @@
-# Puts the web version (the same folder web.yml builds, and the release zips)
-# on Cloudflare Pages, for fireblade.quantum.observer.
+# Puts the web version on Cloudflare Pages at https://fireblade.quantum.observer.
 #
-# Runs only when started by hand (Actions > "Deploy web version to Cloudflare"
-# > Run workflow), so nothing goes online by itself. Needs two repository
-# secrets: CLOUDFLARE_API_TOKEN (an API token with "Cloudflare Pages: Edit")
-# and CLOUDFLARE_ACCOUNT_ID. The first run creates the Pages project.
+# It deploys the web build a GitHub release carries (fireblade-web.zip), so the
+# site always matches a release. It runs by itself when a release is published
+# (not prereleases), or by hand: Actions > "Deploy web version to Cloudflare" >
+# Run workflow, optionally naming a tag (empty = the newest full release;
+# "web-latest" = the prerelease built from main).
+#
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN (a token with Account >
+# Cloudflare Pages > Edit) and CLOUDFLARE_ACCOUNT_ID. See docs/cloudflare-pages.md.
 name: Deploy web version to Cloudflare
 
 on:
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
-      project:
-        description: Cloudflare Pages project name
-        default: fireblade
+      tag:
+        description: Release tag to deploy (empty = newest full release)
+        required: false
+        default: ""
 
 permissions:
   contents: read
 
-jobs:
-  web:
-    uses: ./.github/workflows/web.yml
+concurrency:
+  group: cloudflare-pages
+  cancel-in-progress: false
 
+env:
+  PROJECT: fireblade
+
+jobs:
   deploy:
-    needs: web
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
     runs-on: ubuntu-latest
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      PROJECT: ${{ inputs.project }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
     steps:
       - name: Check the Cloudflare secrets
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "Add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets first."
+            echo "::error::Add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets (docs/cloudflare-pages.md)."
             exit 1
           fi
 
-      - uses: actions/download-artifact@v4
-        with:
-          name: fireblade-web
-          path: web
+      - name: Download the release's web build
+        run: |
+          gh release download $TAG --pattern fireblade-web.zip --dir dl
+          unzip -q dl/fireblade-web.zip -d unpacked
+          # the zip holds one folder (fireblade-web/ or web/) with index.html in it
+          site=$(dirname "$(find unpacked -name index.html -print | head -n 1)")
+          echo "Deploying $site from ${TAG:-the newest release}"
+          ls -l "$site"
+          big=$(find "$site" -type f -size +25M)
+          if [ -n "$big" ]; then echo "::error::Too big for Cloudflare Pages (25 MiB a file): $big"; exit 1; fi
+          mv "$site" site
 
       - uses: actions/setup-node@v4
         with:
@@ -47,7 +66,5 @@ jobs:
 
       - name: Deploy to Cloudflare Pages
         run: |
-          ls -l web
-          npx --yes wrangler@4 pages project create "$PROJECT" --production-branch main || true
-          npx --yes wrangler@4 pages deploy web --project-name "$PROJECT" --branch main \
-            --commit-hash "$GITHUB_SHA" --commit-message "Fireblade web ${GITHUB_SHA::7}"
+          npx --yes wrangler@4 pages deploy site --project-name "$PROJECT" --branch main \
+            --commit-hash "$GITHUB_SHA" --commit-message "Fireblade web ${TAG:-latest release}"

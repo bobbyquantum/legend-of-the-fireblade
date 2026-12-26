@@ -1,39 +1,35 @@
-# The web version on Cloudflare Pages (fireblade.quantum.observer)
+# The web version on Cloudflare Pages
 
-The web build (`.github/workflows/web.yml`, the same folder that goes in the
-release zips) is ready for Cloudflare Pages as it is:
+The web version lives at **https://fireblade.quantum.observer**, on the
+Cloudflare Pages project `fireblade` (fireblade-8zb.pages.dev), with a proxied
+CNAME `fireblade` in the quantum.observer zone pointing at it.
 
-- Every file is under Pages' 25 MiB limit. The engine (`index.wasm`, ~34 MiB)
-  ships gzipped as `index.wasm.gz` (~8 MB) and the page inflates it in the
-  browser (`godot/web/shell.html`). web.yml fails if any file is too big.
-- It's a single-threaded build, so no special headers (COOP/COEP) are needed.
-- `404.html` makes missing files real 404s rather than the game page.
-- The same folder still works with `python3 -m http.server`.
+## What gets deployed
 
-## One-off upload (no setup)
+`.github/workflows/pages.yml` uploads the `fireblade-web.zip` that a GitHub
+release carries, so the site always matches a release:
 
-1. Download the web zip (the `web-latest` release or the release's web zip) and unzip it.
-2. Cloudflare dashboard > Workers & Pages > Create > Pages > Upload assets.
-   Name the project `fireblade`, drop the unzipped folder in, Deploy.
+- **Automatically** when a release is published (prereleases are skipped).
+- **By hand**: Actions > "Deploy web version to Cloudflare" > Run workflow.
+  Leave the tag empty for the newest full release, or give a tag
+  (`web-latest` deploys the prerelease built from main).
 
-## Deploy from GitHub Actions
+The build is ready for Pages as it is: every file is under the 25 MiB limit
+(the engine ships gzipped as `index.wasm.gz` and the page inflates it), it
+needs no special headers (single-threaded build), and `404.html` gives real
+404s. The workflow refuses any file over 25 MiB.
 
-`.github/workflows/pages.yml` builds the web version and uploads it. It only
-runs when started by hand, so nothing goes online by itself.
+## Setup (once)
 
-1. Cloudflare: My Profile > API Tokens > Create Token > Custom token, with
-   permission Account > Cloudflare Pages > Edit. Copy the token.
-2. Cloudflare: copy your Account ID (Workers & Pages overview, or the account home page).
-3. GitHub repo > Settings > Secrets and variables > Actions: add
-   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-4. Actions > "Deploy web version to Cloudflare" > Run workflow. The first run
-   creates the `fireblade` Pages project (fireblade.pages.dev, or a similar
-   name if that one is taken).
+1. Cloudflare: [API tokens](https://dash.cloudflare.com/profile/api-tokens) >
+   Create Token > Custom token, permission **Account > Cloudflare Pages > Edit**.
+2. GitHub: repo Settings > Secrets and variables > Actions, add
+   `CLOUDFLARE_API_TOKEN` (the token) and `CLOUDFLARE_ACCOUNT_ID` (the
+   Cloudflare account ID).
+3. Run the workflow once by hand.
 
-## The domain
+## Without Actions
 
-Pages project > Custom domains > Set up a custom domain > `fireblade.quantum.observer`.
-
-- If `quantum.observer` is already a Cloudflare zone, Cloudflare adds the DNS record itself.
-- If not, add a CNAME at your DNS provider: `fireblade` -> `<project>.pages.dev`,
-  then finish the custom domain step in Cloudflare.
+Download `fireblade-web.zip` from a release, unzip it, then in the Cloudflare
+dashboard: Workers & Pages > fireblade > Create deployment > upload the
+`fireblade-web` folder.
