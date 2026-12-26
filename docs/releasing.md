@@ -12,7 +12,7 @@
 5. Look the draft over and press **Publish**. Until then only the repository's own people can see it,
    and the links in it don't work. The README's download links go to the newest published release by themselves, as long
    as its files keep their names.
-6. Put the same web version online: [cloudflare-pages.md](cloudflare-pages.md).
+6. Put the same web version online: [cloudflare.md](cloudflare.md).
 
 ## The Android signing key
 

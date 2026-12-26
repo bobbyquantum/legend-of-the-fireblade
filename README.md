@@ -34,7 +34,7 @@ says what is in it.
 | Amiga 1200 | [fireblade-a1200.adf](https://github.com/bobbyquantum/legend-of-the-fireblade/releases/latest/download/fireblade-a1200.adf) | [Boot it](#booting-the-amiga-version): the whole game is on one disk |
 | Amiga 500 | [Disk 1](https://github.com/bobbyquantum/legend-of-the-fireblade/releases/latest/download/fireblade-a500-disk1.adf) and [disk 2](https://github.com/bobbyquantum/legend-of-the-fireblade/releases/latest/download/fireblade-a500-disk2.adf) | [Boot disk 1](#booting-the-a500-version) on a machine with 1 MB |
 | Arcade (Neo Geo) | [fireblade-arcade.zip](https://github.com/bobbyquantum/legend-of-the-fireblade/releases/latest/download/fireblade-arcade.zip) | Unzip it and open `play.command` or `play.bat`, with [MAME](https://www.mamedev.org) installed. [More](#the-arcade-version) |
-| Web | [fireblade-web.zip](https://github.com/bobbyquantum/legend-of-the-fireblade/releases/latest/download/fireblade-web.zip) | Unzip it and serve the folder: `python3 -m http.server`, then open http://localhost:8000/ |
+| Web | [**Play it in your browser**](https://fireblade.quantum.observer), or [fireblade-web.zip](https://github.com/bobbyquantum/legend-of-the-fireblade/releases/latest/download/fireblade-web.zip) | Nothing to install. To host the zip yourself, unzip it and serve the folder: `python3 -m http.server`, then open http://localhost:8000/ |
 | Android | Coming in a later release | [Touch controls](#android-touch-controls) |
 | Windows, macOS, Linux | this repository | Open `godot/project.godot` in [Godot 4.3](https://godotengine.org/) and press Play |
 
