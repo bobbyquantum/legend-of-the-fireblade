@@ -12,6 +12,12 @@ It takes after Zool, Ghosts 'n Goblins, Prince of Persia and Zeliard: 50 frames
 a second, seven bosses, connected rooms with gates that new powers open,
 villages with a trader, and picture cutscenes, on one floppy disk.
 
+| Out of the burning town | The rock golem |
+|---|---|
+| ![Kaela fights orcs through the burning town](docs/screenshots/town.gif) | ![Kaela fights the rock golem with the Fireblade](docs/screenshots/golem.gif) |
+| **Over the clouds** | **The warlock** |
+| ![Kaela jumps from cloud to cloud in the mountains](docs/screenshots/mountain.gif) | ![Kaela fights the warlock with fire and ice](docs/screenshots/warlock.gif) |
+
 | The seven regions | Six of the bosses |
 |---|---|
 | ![Regions](docs/screenshots/regions.png) | ![Bosses](docs/screenshots/bosses.png) |
