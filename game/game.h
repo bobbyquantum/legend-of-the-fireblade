@@ -489,6 +489,8 @@ int game_village(const Game *g);
 /* is this choice (OV_*) on game over's list now? */
 int game_over_has(const Game *g, int choice);
 void game_go_village(Game *g);
+/* on from a game over; at_boss: a boss she fell to is fought again at once, without the level before him (the arcade's) */
+void game_continue(Game *g, int at_boss);
 /* the credits, from the start menu or after THE END; fire leaves them */
 void game_open_credits(Game *g);
 /* the note across the top now (credits_notes), -1 none */

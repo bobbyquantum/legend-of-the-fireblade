@@ -34,7 +34,8 @@ KEYS (a joystick or pad works too)
 COINS
 
 A coin buys a credit, a credit a game. When her lives are gone the machine counts down from 9: put in another coin and
-press start, and she goes on. There is no limit to that, but her gold is gone.
+press start, and she goes on: at the boss if it was a boss that beat her, or else from the start of the level (or its
+second half). There is no limit to that, but her gold is gone.
 
 
 SETTINGS (F2, or MAME's dip switch 1)
@@ -43,4 +44,5 @@ SETTINGS (F2, or MAME's dip switch 1)
   CONTINUES     NO LIMIT, THREE or NONE
   LIVES         1 to 5 for each credit (the heads at the top count the extra ones)
   DEMO SOUND    ON or OFF
+  BOSS RETRY    ON: a continue at a boss starts at the boss. OFF: from the level before him
   and coins per credit, free play, and clearing the scores

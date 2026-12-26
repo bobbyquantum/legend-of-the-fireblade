@@ -147,8 +147,9 @@ colours; [its page](docs/a500.md) says what differs.
 ### The arcade version
 
 It runs in MAME, on a system ROM of its own, so no other ROMs are needed. MAME warns that the checksums are wrong: they
-are, because the system ROM is ours. Coins buy the continues, the rules are Old School's until you change them in the
-operator's settings (F2), and left alone it plays its demos and shows the high scores.
+are, because the system ROM is ours. Coins buy the continues, and one bought at a boss starts at the boss. The rules are
+Old School's until you change them in the operator's settings (F2), and left alone it plays its demos and shows the high
+scores.
 
 | Key | Does |
 |---|---|

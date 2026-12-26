@@ -36,9 +36,8 @@ COLD static int ask_continue(void)          /* 1: another coin's worth of lives 
     continues_used++;
     score++;                                /* (the last figure tells how many coins it took) */
     /* game.c's own continue, whatever it thinks is left (Old School: her gold is the price, the limit is the coins') */
-    game.over_cur = OV_CONTINUE; game.continues = OLD_CONTINUES;
-    game.mode_timer = T_OVER_WAIT; game.prev_input = 0;
-    game_tick(&game, IN_ATTACK);
+    game.continues = OLD_CONTINUES;
+    game_continue(&game, dip(DIP_BOSS_RETRY) == 0);
     game.lives = dip(DIP_LIVES);              /* (the setting counts the one she is on, game.lives doesn't) */
     score_keep();
     return 1;

@@ -71,6 +71,14 @@ COLD static void go_back(Game *g)
     to_checkpoint(g);
 }
 
+/* Old School's price, lives back, and on: at a boss from the level before his arena, or (at_boss) from the arena itself */
+COLD void game_continue(Game *g, int at_boss)
+{
+    if (g->skill == SKILL_OLD) { g->continues--; g->gold = 0; }
+    g->lives = T_START_LIVES;
+    enter_stage(g, at_boss ? g->stage : continue_stage(g->stage));
+}
+
 /* game over: continue (lives back, the level again), back to the village to shop, or give up */
 COLD static void over_tick(Game *g, int pressed)
 {
@@ -83,10 +91,6 @@ COLD static void over_tick(Game *g, int pressed)
         g->sfx |= 1 << SFX_CARD_ADVANCE;
         if (g->over_cur == OV_GIVE_UP) enter_stage(g, 0);
         else if (g->over_cur == OV_VILLAGE) game_go_village(g);
-        else {
-            if (g->skill == SKILL_OLD) { g->continues--; g->gold = 0; }
-            g->lives = T_START_LIVES;
-            enter_stage(g, continue_stage(g->stage));
-        }
+        else game_continue(g, 0);
     }
 }

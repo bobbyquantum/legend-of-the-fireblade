@@ -22,9 +22,10 @@ is our own.
 
 - **Coins.** A coin is a credit, a credit is a game. Out of lives, the machine counts down from 9, and a credit carries
   on. That replaces Old School's three continues (each still costs all her gold); the CONTINUES setting puts the limit
-  back.
+  back. After a boss she goes on at the boss, with all her hearts, and not from the level before him; the BOSS RETRY setting
+  turns that off.
 - **Old School rules** as it comes. The operator's settings (TEST button, F2 in MAME) have Standard and Story Mode, the
-  lives, the continues, the demo's sound, coins per credit and free play.
+  lives, the continues, the boss retry, the demo's sound, coins per credit and free play.
 - **Attract mode:** the title, one of the game's demos, the high scores, and round again. A coin or START stops it.
 - **A score**, for the table only: 100 for a grunt, 200 for a flyer, 10,000 for a boss, 1,000 for a power or a heart, 10
   for each piece of gold. Its last figure counts the continues.

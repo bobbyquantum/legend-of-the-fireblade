@@ -200,9 +200,9 @@ COLD static void settings_page(void)
     screen();
     text(6, 2, NPAL_FIRE, "DIP SETTINGS");
     copy12(b, (const char *)dip_list()); text(22, 2, NPAL_WHITE, b);
-    text(4, 23, NPAL_GREY, "UP DOWN      CHOOSE A SETTING");
-    text(4, 24, NPAL_GREY, "LEFT RIGHT   CHANGE IT");
-    text(4, 25, NPAL_GREY, "START        SAVE AND GO");
+    text(4, 24, NPAL_GREY, "UP DOWN      CHOOSE A SETTING");
+    text(4, 25, NPAL_GREY, "LEFT RIGHT   CHANGE IT");
+    text(4, 26, NPAL_GREY, "START        SAVE AND GO");
     for (;;) {
         u8 c;
         if (!drawn) {
@@ -235,7 +235,7 @@ COLD static void settings_page(void)
             drawn = 0;
         }
     }
-    text(4, 27, NPAL_GREEN, "SAVED");
+    text(28, 26, NPAL_GREEN, "SAVED");
     wait(30);
 }
 
